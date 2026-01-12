@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Đang chuyển hướng...</title>
+
+<script>
+const CONFIG_URL = "./config.json"; // CÙNG THƯ MỤC
+
+async function redirect() {
+  try {
+    const res = await fetch(CONFIG_URL + "?v=" + Date.now());
+    const cfg = await res.json();
+    const ua = navigator.userAgent.toLowerCase();
+
+    if (ua.includes("android") && cfg.android) {
+      location.replace(cfg.android);
+    }
+    else if (
+      (ua.includes("iphone") || ua.includes("ipad") || ua.includes("ipod")) &&
+      cfg.ios
+    ) {
+      location.replace(cfg.ios);
+    }
+    else {
+      location.replace(cfg.default || "https://grac.vn");
+    }
+  } catch (e) {
+    location.replace("https://grac.vn");
+  }
+}
+
+redirect();
+</script>
+</head>
+
+<body>
+<p style="text-align:center;margin-top:40px">
+  Đang chuyển hướng đến cửa hàng ứng dụng…
+</p>
+</body>
+</html>
